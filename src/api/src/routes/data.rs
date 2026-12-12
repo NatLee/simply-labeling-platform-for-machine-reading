@@ -100,8 +100,7 @@ pub async fn export(
     );
     headers.insert(
         header::CONTENT_DISPOSITION,
-        HeaderValue::from_str(&content_disposition(&file_name, project_id, format))
-            .expect("content disposition is ASCII"),
+        HeaderValue::from_str(&content_disposition(&file_name, project_id, format))?,
     );
     headers.insert(
         HeaderName::from_static("x-exported-questions"),
