@@ -181,7 +181,9 @@ impl Llm {
         let mut attempt = 0;
         loop {
             attempt += 1;
-            let req = req.try_clone().expect("JSON request bodies can be cloned");
+            let req = req.try_clone().ok_or_else(|| {
+                LlmError::Network("無法建立模型請求，請檢查服務網址和設定".into())
+            })?;
             let wait = match req.send().await {
                 Ok(resp) if resp.status().is_success() => {
                     return resp
@@ -386,6 +388,19 @@ mod tests {
             status_error(StatusCode::UNAUTHORIZED, ""),
             LlmError::Auth(401)
         );
+    }
+
+    #[tokio::test]
+    async fn invalid_model_url_returns_a_request_error() -> anyhow::Result<()> {
+        let llm = Llm::new(ProviderConfig {
+            kind: ProviderKind::OpenAi,
+            model: "test".into(),
+            base_url: "invalid URL".into(),
+            api_key: None,
+        })?;
+        let request = llm.http.post(llm.endpoint("chat/completions"));
+        assert!(matches!(llm.send(request).await, Err(LlmError::Network(_))));
+        Ok(())
     }
 
     #[test]

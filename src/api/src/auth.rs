@@ -184,8 +184,15 @@ impl AuthRuntime {
         })
     }
 
+    fn failures(&self) -> std::sync::MutexGuard<'_, HashMap<String, Vec<Instant>>> {
+        // 保留已有紀錄，以免鎖中毒後重設登入限制。
+        self.failures
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
     fn check_rate_limit(&self, username: &str) -> AppResult<()> {
-        let mut map = self.failures.lock().unwrap();
+        let mut map = self.failures();
         let entry = map.entry(username.trim().to_lowercase()).or_default();
         entry.retain(|t| t.elapsed() < FAILURE_WINDOW);
         if entry.len() >= MAX_FAILURES {
@@ -198,19 +205,14 @@ impl AuthRuntime {
     }
 
     fn record_failure(&self, username: &str) {
-        self.failures
-            .lock()
-            .unwrap()
+        self.failures()
             .entry(username.trim().to_lowercase())
             .or_default()
             .push(Instant::now());
     }
 
     fn clear_failures(&self, username: &str) {
-        self.failures
-            .lock()
-            .unwrap()
-            .remove(&username.trim().to_lowercase());
+        self.failures().remove(&username.trim().to_lowercase());
     }
 }
 

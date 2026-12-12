@@ -467,8 +467,7 @@ fn render_squad(format: ExportFormat, articles: &[DatasetArticle], ids: &[Vec<St
         .map(|(title, paragraphs)| json!({ "title": title, "paragraphs": paragraphs }))
         .collect();
     let version = if v2 { "v2.0" } else { "1.1" };
-    serde_json::to_string_pretty(&json!({ "version": version, "data": data }))
-        .expect("serializing JSON values cannot fail")
+    format!("{:#}", json!({ "version": version, "data": data }))
 }
 
 #[cfg(test)]
