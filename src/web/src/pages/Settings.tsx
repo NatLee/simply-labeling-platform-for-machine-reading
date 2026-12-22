@@ -23,7 +23,7 @@ function AnnotatorSection() {
     <section className="card p-5">
       <h2 className="mb-1 font-semibold">標註者</h2>
       <p className="mb-4 text-sm text-zinc-500 dark:text-zinc-400">
-        沒有啟用登入，只用名字區分誰標了什麼。你選的標註者記在這個瀏覽器裡。要開啟登入，見 README 的「登入」。
+        沒有啟用登入，只用名字區分誰標了什麼。你選的標註者記在這個瀏覽器裡。要開啟登入，見 docs/setup.md 的「登入」。
       </p>
       <ul className="mb-4 flex flex-wrap gap-2">
         {annotators.map((a) => (
@@ -284,7 +284,7 @@ export function Settings() {
           )}
           <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
             AI 的設定都在伺服器的環境變數裡（<code>LLM_PROVIDER</code>、<code>ANTHROPIC_API_KEY</code>、
-            <code>OPENAI_BASE_URL</code>…，見 README），改完重新啟動才會生效。API key 不會存進資料庫，也不會傳到瀏覽器。
+            <code>OPENAI_BASE_URL</code>…，見 docs/ai.md），改完重新啟動才會生效。API key 不會存進資料庫，也不會傳到瀏覽器。
           </p>
         </section>
       </div>

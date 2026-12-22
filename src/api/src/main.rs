@@ -11,7 +11,7 @@ const USAGE: &str = "用法：
                                            檔案可以是舊版資料庫 mrc.label、SQuAD JSON 或 JSONL；
                                            沒指定專案時用檔名當專案名稱
 
-設定用環境變數，見 README。";
+設定用環境變數，見 docs/setup.md。";
 
 #[tokio::main]
 async fn main() -> Result<()> {

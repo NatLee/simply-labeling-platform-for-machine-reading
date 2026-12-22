@@ -2,7 +2,7 @@
 //!
 //! 1. 讀舊版的 SQLite 資料庫（`mrc.label`），轉成匯入用的資料集。
 //! 2. 舊版的 3 個 HTTP API：`GET /article`、`POST /article`、`POST /question-answer`。
-//!    保留它們是為了讓原本寫好的腳本不用改；新程式請用 `/api/...`（見 README）。
+//!    保留它們是為了讓原本寫好的腳本不用改；新程式請用 `/api/...`（見 docs/data.md「從舊版升級」）。
 //!    之後要拿掉時，刪掉 [`router`] 和 `routes/mod.rs` 裡的 `.merge(legacy::router())` 就好。
 //!    啟用內建登入時，這 3 個 API 也要登入（帶 session cookie），權限見 [`crate::auth::required_level`]。
 
