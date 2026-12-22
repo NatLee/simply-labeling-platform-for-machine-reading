@@ -10,7 +10,7 @@ services:
       # SQLite 資料庫在這裡，請記得備份
       - mrc-data:/app/data
     environment:
-      # AI 輔助標注（選用）。把值寫在同一個資料夾的 .env（不會進 git），見 README「AI 輔助標注」。
+      # AI 輔助標注（選用）。把值寫在同一個資料夾的 .env（不會進 git），見 docs/ai.md。
       # 沒設定 LLM_PROVIDER 時 AI 功能關閉，其他功能照常。
       LLM_PROVIDER: ${LLM_PROVIDER:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
@@ -18,7 +18,7 @@ services:
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-}
-      # 內建登入（選用）：設了 ADMIN_PASSWORD 才啟用，沒有預設密碼。見 README「登入」。
+      # 內建登入（選用）：設了 ADMIN_PASSWORD 才啟用，沒有預設密碼。見 docs/setup.md「登入」。
       ADMIN_USERNAME: ${ADMIN_USERNAME:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       # 外部看到的網址；是 https 時登入 cookie 會加 Secure，也用來判斷寫入請求是不是同源
